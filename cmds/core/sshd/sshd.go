@@ -20,6 +20,7 @@ import (
 	"github.com/mdlayher/vsock"
 	"github.com/pkg/sftp"
 	"github.com/u-root/u-root/pkg/pty"
+	"github.com/u-root/u-root/pkg/termios"
 	"golang.org/x/crypto/ssh"
 )
 
@@ -105,7 +106,7 @@ func newPTY(b []byte) (*pty.Pty, error) {
 	if err != nil {
 		return nil, err
 	}
-	ws, err := p.TTY.GetWinSize()
+	ws, err := termios.GetWinSize(p.Pts.Fd())
 	if err != nil {
 		return nil, err
 	}
@@ -114,7 +115,7 @@ func newPTY(b []byte) (*pty.Pty, error) {
 	ws.Col = uint16(ptyReq.Col)
 	ws.Xpixel = uint16(ptyReq.Xpixel)
 	dprintf("newPTY: Set winsizes to %v", ws)
-	if err := p.TTY.SetWinSize(ws); err != nil {
+	if err := termios.SetWinSize(p.Pts.Fd(), ws); err != nil {
 		return nil, err
 	}
 	dprintf("newPTY: set TERM to %q", ptyReq.TERM)
