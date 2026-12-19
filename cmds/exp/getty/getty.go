@@ -97,8 +97,8 @@ func main() {
 			log.Printf("Error starting %v: %v", v, err)
 			continue
 		}
-		if err := cmd.Process.Release(); err != nil {
-			log.Printf("Error releasing process %v:%v", v, err)
+		if err := cmd.Wait(); err != nil {
+			log.Printf("%v: %v", v, err)
 		}
 		// stop after first valid command
 		return
