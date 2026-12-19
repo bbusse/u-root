@@ -118,7 +118,7 @@ func (t *TTYIO) Ctty(c *exec.Cmd) {
 	}
 	c.SysProcAttr.Setctty = true
 	c.SysProcAttr.Setsid = true
-	c.SysProcAttr.Ctty = int(t.Fd())
+	c.SysProcAttr.Ctty = 0
 }
 
 // MakeRaw modifies Termio state so, if it used for an fd or tty, it will set it to raw mode.
